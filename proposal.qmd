@@ -18,14 +18,54 @@ library(tidyverse)
 #| message: false
 ```
 
-A brief description of your dataset including its provenance, dimensions, etc. as well as the reason why you chose this dataset.
+The dataset is the Pokemon dataset and includes an entry for every Pokemon from Generations 1 to 7: this is from Pokemon Red and Blue in 1996 to Pokemon Ultra Sun and Ultra Moon in 2017. Each Pokemon entry includes its Pokedex number, typing, height and weight, base experience influencing how fast it can level up, coloration, egg group, generation ID, and stat spread: values measuring its HP, Attack, Defense, Special Attack, Special Defense, and Speed. 
+
+The dataset does have some Pokemon with multiple of the same entry due to a difference in aesthetic form or as a mega evolution. 
+
 
 Make sure to load the data and use inline code for some of this information.
 
 ## Questions
 
-The two questions you want to answer.
+This project will make use of the generation ID and stat spread values to answer two key questions:
 
-## Analysis plan
+1. How extensive is power creep: the idea that older Pokemon are outclassed by newer ones?
 
--   A plan for answering each of the questions including the variables involved, variables to be created (if any), external data to be merged in (if any).
+2. How does power creep affect the official competitive format of Pokemon?
+
+## Introduction
+
+Competitive Pokemon takes the over 1000 Pokemon that exist and creates with them a complex puzzle that players attempt to solve with their own unique combination of teambuilding and strategy. The clash of these solutions in Pokemon battles is what drives most of the appeal in competitive Pokemon.
+
+However, even though theoretically there can be 1025 options to choose 6 team members from, realistically there are evolving limitations to what can be competitively viable. Pokemon that were once dominating the competitive scene in one year can suddenly not be nearly as prevalent in the next. This brings into focus the topic of power creep: the idea that new generations of Pokemon find themselves ubiquitous in competitive teams, leaving the older generations to relative obscurity.
+
+This project aims to look at one aspect of a Pokemon's proficiency: its stats. All Pokemon have a number of stat points that are distributed into six different characteristics:
+
+Hit Points (HP): How much total health a Pokemon has
+Attack: Proficiency in physical attacks
+Defense: How well a Pokemon can tank physical attacks
+Special Attack (Sp. Atk): Proficiency in special attacks
+Special Defense (Sp. Def): How well a Pokemon can tank special attacks
+Speed: How fast a Pokemon can move
+
+The sum of all six of these measurements is called a Pokemon's Base Stat Total (BST).
+
+##Approach for Question 1
+
+I aim to answer question 1 by comparing the distribution of BST of Pokemon across the seven generations. This will be done via a ridge plot detailing the spread of Pokemon BSTs comparing each generation. 
+
+However, BST alone is not a perfect measure of a Pokemon's strength (. Therefore, I will also analyze the highest value out of the six stats each Pokemon has and create a second ridge plot of those values for each Pokemon across generations 1 through 7.
+
+##Approach for Question 2
+
+Analyzing the impact of power creep in modern competitive Pokemon is not possible with only this dataset. Thus, I will be looking at the database Pikalytics for the 20 most used Pokemon in the competitive scene. These 20 Pokemon will be placed into a dataset detailing each one's generation, stat spread, and what percentage of teams use them. Currently the idea is to create box plot that compares usage levels across generations as well as one that compares BST and highest individual stat across most to least used.
+
+##Discussion
+
+I hypothesize that power creep will have a significant presence especially in more recent generations. Pokemon has become a massively popular franchise, and with each new generation comes the demand to make the newer Pokemon as appealing as possible. This can incentivize making newer Pokemon more powerful than the previous generations.
+
+Power creep's effects on competitive Pokemon are more difficult to pin down. I hypothesize that while there will be some effect on usage in the form of most Pokemon in the top 20 used being from more recent generations, it will not be as clear cut. Stats do not make the entirety of a Pokemon's strength. Other factors such as abilities, typings, and moves it can learn can greatly impact a Pokemon's competitive performance.
+
+Another confounding variable is mega evolutions. With the advent of Pokemon X and Y in 2013, some Pokemon gained the ability to evolve even further in battle, accessing a brand new, more powerful form. These forms add an extra 100 stat points to its total, and are in fact present in the database. However, the catch is that the Pokemon needs to hold an item called a Mega Stone to be able to mega evolve (there is one exception but that goes to show how big a can of worms this is), losing its ability to use a different held item. 
+
+While the database does not list a generation ID for these, considering that all of the mega evolutions in the list were introduced in generation 6 games Pokemon X and Y and Pokemon Omega Ruby and Alpha Sapphire, it makes sense to label these as generation 6 Pokemon (no new mega evolutions were introduced in generation 7). Potentially I could make a separate set of visualizations that include the mega evolutions, but it is clear that megas will be a big outlier in the competitive scene.

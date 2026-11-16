@@ -16,6 +16,11 @@ library(tidyverse)
 ```{r}
 #| label: load-dataset
 #| message: false
+pokemon_df <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-04-01/pokemon_df.csv')
+
+# Dataset dimensions
+n_pokemon_rows <- nrow(pokemon_df)
+n_pokemon_col <- ncol(pokemon_df)
 ```
 
 The dataset is the Pokemon dataset and includes an entry for every Pokemon from Generations 1 to 7: this is from Pokemon Red and Blue in 1996 to Pokemon Ultra Sun and Ultra Moon in 2017. Each Pokemon entry includes its Pokedex number, typing, height and weight, base experience influencing how fast it can level up, coloration, egg group, generation ID, and stat spread: values measuring its HP, Attack, Defense, Special Attack, Special Defense, and Speed. 

@@ -27,8 +27,8 @@ a <- ggplot(pokemon_clean,
        aes(x = hp + attack + defense + special_attack + special_defense + speed,
            fill = as.character(generation_id))) +
   geom_density(alpha = 0.5) +
-  labs(title = "Distribution of Base Stat Total across Generations", x = "Base Stat Total (BST)", color = "Generation")
-
+  labs(title = "Distribution of Base Stat Total across Generations", x = "Base Stat Total (BST)", y = "Density", fill = "Generation")
+show(a)
 anim <- a +
   transition_states(as.character(generation_id),
                     transition_length = 2)
@@ -60,7 +60,7 @@ b <- ggplot(pokemon_clean,
             aes(x = pmax(hp, attack, defense, special_attack, special_defense, speed),
                 fill = as.character(generation_id))) +
   geom_density(alpha = 0.5) +
-  labs(title = "Distribution of Highest Stat Values", x = "Highest Stat Value", y = "Generation")
+  labs(title = "Distribution of Highest Stat Values", x = "Highest Stat Value", y = "Density", fill = "Generation")
 
 banim <- b +
   transition_states(as.character(generation_id),

@@ -1,0 +1,44 @@
+---
+title: "Writeup"
+author: "Yashaswin Krishnan"
+date: "2026-12-13"
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Introduction
+
+Competitive Pokemon takes the over 1000 Pokemon that exist and creates with them a complex puzzle that players attempt to solve with their own unique combination of teambuilding and strategy. The clash of these solutions in Pokemon battles is what drives most of the appeal in competitive Pokemon.
+
+However, even though theoretically there can be 1025 options to choose 6 team members from, realistically there are evolving limitations to what can be competitively viable. Pokemon that were once dominating the competitive scene in one year can suddenly not be nearly as prevalent in the next. This brings into focus the topic of power creep: the idea that new generations of Pokemon find themselves ubiquitous in competitive teams, leaving the older generations to relative obscurity.
+
+This project aims to look at one aspect of a Pokemon's proficiency: its stats. All Pokemon have a number of stat points that are distributed into six different characteristics:
+
+Hit Points (HP): How much total health a Pokemon has
+Attack: Proficiency in physical attacks
+Defense: How well a Pokemon can tank physical attacks
+Special Attack (Sp. Atk): Proficiency in special attacks
+Special Defense (Sp. Def): How well a Pokemon can tank special attacks
+Speed: How fast a Pokemon can move
+
+The sum of all six of these measurements is called a Pokemon's Base Stat Total (BST).
+
+
+
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

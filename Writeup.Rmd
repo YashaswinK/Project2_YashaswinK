@@ -1,22 +1,24 @@
 ---
-title: "Writeup"
+title: 'Project: Pachi'
 author: "Yashaswin Krishnan"
 date: "2026-12-13"
-output: word_document
-editor_options: 
-  markdown: 
+output:
+  word_document: default
+  pdf_document: default
+editor_options:
+  markdown:
     wrap: 72
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, warning=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 ```
 
 ## Introduction
 
-Competitive Pokemon takes the over 1000 Pokemon that exist and creates with them a complex puzzle that players attempt to solve with their own unique combination of teambuilding and strategy. The clash of these solutions in Pokemon battles is what drives most of the appeal in competitive Pokemon.
+  Competitive Pokemon takes the over 1000 Pokemon that exist and creates with them a complex puzzle that players attempt to solve with their own unique combination of teambuilding and strategy. The clash of these solutions in Pokemon battles is what drives most of the appeal in competitive Pokemon.
 
-This project looks at one aspect of a Pokemon's proficiency: its stats. All Pokemon have a number of stat points that are distributed into six different characteristics:
+  This project looks at one aspect of a Pokemon's proficiency: its stats. All Pokemon have a number of stat points that are distributed into six different characteristics:
 
 Hit Points (HP): How much total health a Pokemon has 
 Attack: Proficiency in physical attacks 
@@ -25,24 +27,24 @@ Special Attack (Sp. Atk): Proficiency in special attacks
 Special Defense (Sp. Def): How well a Pokemon can tank special attacks 
 Speed: How fast a Pokemon can move (Pokemon with higher speed move before those with lower speed)
 
-The sum of all six of these measurements is called a Pokemon's Base Stat Total (BST).
+  The sum of all six of these measurements is called a Pokemon's Base Stat Total (BST).
 
-Now, even though theoretically there can be 1025 options to choose 6 team members from, realistically there are evolving limitations to what can be competitively viable. Pokemon that were once dominating the competitive scene in one year can suddenly not be nearly as prevalent in the next. This brings into focus the topic of power creep: the idea that new generations of Pokemon find themselves ubiquitous in competitive teams, leaving the older generations to relative obscurity.
+  Now, even though theoretically there can be 1025 options to choose 6 team members from, realistically there are evolving limitations to what can be competitively viable. Pokemon that were once dominating the competitive scene in one year can suddenly not be nearly as prevalent in the next. This brings into focus the topic of power creep: the idea that new generations of Pokemon find themselves ubiquitous in competitive teams, leaving the older generations to relative obscurity.
 
-This project seeks to pull back the curtain of sentiment and try to definitively answer two questions:
+  This project seeks to pull back the curtain of sentiment and try to definitively answer two questions:
 
 1.Based on looking at Pokemon's stats, how extensive is power creep: the idea that older Pokemon are outclassed by newer ones?
 
 2.How does power creep affect the current competitive scene of Pokemon from a stats perspective?
 
-##Question 1
+## Question 1
 
-I sought to answer question 1 with the Tidyverse Pokemon
+  I sought to answer question 1 with the Tidyverse Pokemon
 dataset. This includes an entry for every Pokemon from Generations 1 to 7: this is from Pokemon Red and Blue in 1996 to Pokemon Ultra Sun and Ultra Moon in 2017. Each Pokemon entry includes its Pokedex number, typing, height and weight, base experience influencing how fast it can level up, coloration, egg group, generation ID, and stat spread.
 
-The dataset first needed to be cleaned as there were some Pokemon with multiple of the same entry due to a difference in aesthetic form or as a mega evolution (separate form that was left out as a potential outlier, see Issues).
+  The dataset first needed to be cleaned as there were some Pokemon with multiple of the same entry due to a difference in aesthetic form or as a mega evolution (separate form that was left out as a potential outlier, see Issues).
 
-```{r Dataset}
+```{r Dataset, include=FALSE, warning=FALSE}
 library(ggridges)
 library(tidyverse)
 library(scales)
@@ -56,15 +58,15 @@ pokemon_clean <- pokemon_df %>%
   filter(!is.na(generation_id))
 ```
 
-I focused solely on the generation ID and stat spread entries to create four kinds of density plots split across two interpretations of stat spread. The first two plotted the distribution of Base Stat Total over the seven generations of Pokemon. This was done as a animated density plot progressively showing each generation, and a ridge plot that showed all seven plots at the same time.
+  I focused solely on the generation ID and stat spread entries to create four kinds of density plots split across two interpretations of stat spread. The first two plotted the distribution of Base Stat Total over the seven generations of Pokemon. This was done as a animated density plot progressively showing each generation, and a ridge plot that showed all seven plots at the same time.
 
-```{r BST animated plot}
+```{r BST animated plot, warning=FALSE}
 a <- ggplot(pokemon_clean,
        aes(x = hp + attack + defense + special_attack + special_defense + speed,
            fill = as.character(generation_id))) +
   geom_density(alpha = 0.5) +
   labs(title = "Distribution of Base Stat Total across Generations", x = "Base Stat Total (BST)", y = "Density", fill = "Generation")
-show(a)
+
 anim <- a +
   transition_states(as.character(generation_id),
                     transition_length = 2)
@@ -72,7 +74,7 @@ animate(anim +
           ggtitle('BST Distribution in Generation {closest_state}',
                   subtitle = 'Frame {frame} of {nframes}'))
 ```
-```{r BST ridge plot}
+```{r BST ridge plot, warning=FALSE}
 ggplot(pokemon_clean,
        aes(x = hp + attack + defense + special_attack + special_defense + speed,
            y = as.character(generation_id),
@@ -82,11 +84,11 @@ ggplot(pokemon_clean,
   guides(fill = "none")
 ```
 
-All seven generations possess two peaks in the lower and higher end of BST: this can correspond to weaker Pokemon that players encounter towards the beginning of the game and stronger Pokemon or even evolutions of those weaker ones that are encountered near the end of the game. While there is a definite uptick in the Pokemon with higher BSTs in later generations, this is accompanied by an increase in lower BST Pokemon, resulting in an overall wider spread as time passes. Some changes in spread can be attributed to generational changes made by the developers, such as Generation 2 introducing the concept of baby Pokemon that are inherently weaker by concept, or Generation 4 introducing many new evolutions to older generation Pokemon.
+  All seven generations possess two peaks in the lower and higher end of BST: this can correspond to weaker Pokemon that players encounter towards the beginning of the game and stronger Pokemon or even evolutions of those weaker ones that are encountered near the end of the game. While there is a definite uptick in the Pokemon with higher BSTs in later generations, this is accompanied by an increase in lower BST Pokemon, resulting in an overall wider spread as time passes. Some changes in spread can be attributed to generational changes made by the developers, such as Generation 2 introducing the concept of baby Pokemon that are inherently weaker by concept, or Generation 4 introducing many new evolutions to older generation Pokemon.
 
-While BST can be a good overall measure of a Pokemon's strength, it only provides a surface level glimpse. In an effort to provide a more detailed perspective, I used a measure called Highest Stat Value: taking the six stat measures and obtaining the highest one. This measure was also used to make a density plot across the seven generations as both an animated density plot and a ridge plot.
+  While BST can be a good overall measure of a Pokemon's strength, it only provides a surface level glimpse. In an effort to provide a more detailed perspective, I used a measure called Highest Stat Value: taking the six stat measures and obtaining the highest one. This measure was also used to make a density plot across the seven generations as both an animated density plot and a ridge plot.
 
-```{r Highest Stat animated}
+```{r Highest Stat animated, warning=FALSE}
 b <- ggplot(pokemon_clean,
             aes(x = pmax(hp, attack, defense, special_attack, special_defense, speed),
                 fill = as.character(generation_id))) +
@@ -100,7 +102,7 @@ animate(banim +
           ggtitle('Highest Stat Distribution in Generation {closest_state}',
                   subtitle = 'Frame {frame} of {nframes}'))
 ```
-```{r Highest Stat ridge plot}
+```{r Highest Stat ridge plot, warning=FALSE}
 ggplot(pokemon_clean,
        aes(x = pmax(hp, attack, defense, special_attack, special_defense, speed),
            y = as.character(generation_id),
@@ -110,19 +112,19 @@ ggplot(pokemon_clean,
   guides(fill = "none")
 ```
 
-The change between generations for Highest Stat Value distribution was far more noticeable than for BST. A similar two peaks pattern was found, but only after generation 3, followed by a stark shift in the higher value peak towards ever larger stat values. This indicates a change from Pokemon that are decent at most roles to Pokemon that are hyper optimized at one specific role, be that attack, defense, support, etc. There are some outliers in earlier generations that feature early Pokemon that are designed around this minmax mindset, such as Steelix and Shuckle--which have extremely high defenses at the cost of other stats--and the Regi trio (Regice, Registeel, Regirock) whose gimmick is having 200 of exactly one stat.
+  The change between generations for Highest Stat Value distribution was far more noticeable than for BST. A similar two peaks pattern was found, but only after generation 3, followed by a stark shift in the higher value peak towards ever larger stat values. This indicates a change from Pokemon that are decent at most roles to Pokemon that are hyper optimized at one specific role, be that attack, defense, support, etc. There are some outliers in earlier generations that feature early Pokemon that are designed around this minmax mindset, such as Steelix and Shuckle--which have extremely high defenses at the cost of other stats--and the Regi trio (Regice, Registeel, Regirock) whose gimmick is having 200 of exactly one stat.
 
-So the stat distributions showed that while there wasn't an immediately obvious shift in base stat total, much of the power creep people seemed to notice was in the change in design culture towards optimizing Pokemon stats to be geared towards a few formidable strengths.
+  So the stat distributions showed that while there wasn't an immediately obvious shift in base stat total, much of the power creep people seemed to notice was in the change in design culture towards optimizing Pokemon stats to be geared towards a few formidable strengths.
 
-##Question 2
+## Question 2
 
-While the first question could be answered by the tidyverse dataset, in order to be able to visualize the current impact of power creep, I needed an updated database. For this reason, I created a dataset of the top 50 used Pokemon in competitive VGC (the official format of competitive Pokemon) according to the website Pikalytics. 
+  While the first question could be answered by the tidyverse dataset, in order to be able to visualize the current impact of power creep, I needed an updated database. For this reason, I created a dataset of the top 50 used Pokemon in competitive VGC (the official format of competitive Pokemon) according to the website Pikalytics. 
 
-Pikalytics is a well known website for analyzing usage and common sets for a Pokemon in competitive. Upon inquiring people familiar with the competitive landscape of Pokemon, it was the website that many had pointed to for information. 
+  Pikalytics is a well known website for analyzing usage and common sets for a Pokemon in competitive. Upon inquiring people familiar with the competitive landscape of Pokemon, it was the website that many had pointed to for information. 
 
-The top 50 used Pokemon were placed into a dataset that included each one's generation, stat spread, and what percentage of teams use them. From this, I used the same approach as with the first question: taking both BSTs and Highest Stat Values and plotting each one against Usage Percentage as two interactable scatter plots. In both plots, each point can be hovered over to view the Pokemon's name, generation, BST or Highest Stat depending on the plot, and usage percentage.
+  The top 50 used Pokemon were placed into a dataset that included each one's generation, stat spread, and what percentage of teams use them. From this, I used the same approach as with the first question: taking both BSTs and Highest Stat Values and plotting each one against Usage Percentage as two interactable scatter plots. In both plots, each point can be hovered over to view the Pokemon's name, generation, BST or Highest Stat depending on the plot, and usage percentage.
 
-```{r Pikalytics}
+```{r Pikalytics, warning=FALSE}
 #BST Pikalytics
 
 #install.packages("readxl")
@@ -145,7 +147,7 @@ pika <- ggplot(p,
 pikalytic <- ggplotly(pika, tooltip = "text")
 show(pikalytic)
 ```
-```{r Pikalytics 2}
+```{r Pikalytics 2, warning=FALSE}
 #Highest Stat Value Pikalytics
 
 ph <- Pikalytics %>%
@@ -164,18 +166,21 @@ pikapika <- ggplotly(pikapi, tooltip = "text")
 show(pikapika)
 ```
 
-The number one used Pokemon by a long shot was not the one with the highest stats, and this trend seemed to follow for the rest of the points. Many of the top 50 were in the middle when it came to both BST and Highest Stat, although there were a fair number of points in at 600 BST as multiple legendary or pseudolegendary Pokemon (whose main characteristics include having a BST of at least 600). This meant that stat measures were not the end all, be all of competitive Pokemon, and that power creep had not entirely taken over the game for now.
+  The number one used Pokemon by a long shot was not the one with the highest stats, and this trend seemed to follow for the rest of the points. Many of the top 50 were in the middle when it came to both BST and Highest Stat, although there were a fair number of points in at 600 BST as multiple legendary or pseudolegendary Pokemon (whose main characteristics include having a BST of at least 600). This meant that stat measures were not the end all, be all of competitive Pokemon, and that power creep had not entirely taken over the game for now.
 
-##Issues
+## Issues
 
-Of course, there are some issues with this study as it is now. First, the tidyverse dataset is incomplete as it does not have the complete nine generations of Pokemon, stopping instead at a generation that is now from nine years ago. Furthermore, there are multiple determinants of a Pokemon's strength other than stats, such as abilities the Pokemon has, the variety of moves it can learn, how well it synergizes with other members of a team, among other things. Power creep itself does not always mean more recent Pokemon getting higher base stats, but can instead mean those Pokemon get better movesets or abilities.
+  Of course, there are some issues with this study as it is now. First, the tidyverse dataset is incomplete as it does not have the complete nine generations of Pokemon, stopping instead at a generation that is now from nine years ago. Furthermore, there are multiple determinants of a Pokemon's strength other than stats, such as abilities the Pokemon has, the variety of moves it can learn, how well it synergizes with other members of a team, among other things. Power creep itself does not always mean more recent Pokemon getting higher base stats, but can instead mean those Pokemon get better movesets or abilities.
 
-Finally, a major confounding variable especially in the comtemporary dataset is the existence of Mega Evolutions. Mega Evolutions, or Megas, are a stage beyond regular Pokemon evolution that some Pokemon can access during battle. In exchange for an extra 100 stat points, the Pokemon must be holding its respective Mega Stone, negating the ability for it to hold any other item. Most of these Megas are at least 600 BST if not higher, and almost all of them, save for some released this year, were released in Generation 6. If included, this would have resulted a massive spike in distribution in Generation 6, especially because Mega Evolutions were not always accessible. From 2018 to 2025, Mega Evolutions were removed from competitive play as the series moved to other gimmicks such as Z moves and Dynamax. It is only with the most recent game that supports competitive play, Pokemon Champions, that players saw the return of Mega Evolution as well as some new Megas. For these reasons, I sought to remove Mega Evolutions from consideration. This does not, however, remove their influence on the data. Upon closer inspection at the Pokemon within the top 50 used in Pikalytics, many have their most used item being their Mega Stone. This means in most scenarios, players are not using the base form of that Pokemon: they are using its Mega Evolution and the boosted stats that come with it.
+  Finally, a major confounding variable especially in the comtemporary dataset is the existence of Mega Evolutions. Mega Evolutions, or Megas, are a stage beyond regular Pokemon evolution that some Pokemon can access during battle. In exchange for an extra 100 stat points, the Pokemon must be holding its respective Mega Stone, negating the ability for it to hold any other item. Most of these Megas are at least 600 BST if not higher, and almost all of them, save for some released this year, were released in Generation 6. If included, this would have resulted a massive spike in distribution in Generation 6, especially because Mega Evolutions were not always accessible. 
 
-##Conclusion
+  From 2018 to 2025, Mega Evolutions were removed from competitive play as the series moved to other gimmicks such as Z moves and Dynamax. It is only with the most recent game that supports competitive play, Pokemon Champions, that players saw the return of Mega Evolution as well as some new Megas. For these reasons, I sought to remove Mega Evolutions from consideration. This does not, however, remove their influence on the data. Upon closer inspection at the Pokemon within the top 50 used in Pikalytics, many have their most used item being their Mega Stone. This means in most scenarios, players are not using the base form of that Pokemon: they are using its Mega Evolution and the boosted stats that come with it.
 
-Competitive Pokemon is an ever-changing game of over 1000 puzzle pieces coming together in 6-piece teams that players battle each other with in what has been described as "rock-paper-scissors but with a hundred extra steps". It is a deep competitive scene with a history of meta-defining Pokemon that eventually fall to the wayside. This cycle has often been attributed to power creep, and from a stats point of view, it has influenced the direction of Pokemon design to having ever higher peaks of stats while mostly keeping the overall Base Stat Total. Its effects have not seemed to envelop the competitive scene entirely, yet its echoes are still whispered in tier lists. For every Big Six: a team of six Pokemon that was ubiquitous in the 2016 competitive scene, there is one Se Jun Park, whose tiny electric squirrel Pachirisu went from an overlooked Pikachu knockoff to making him the 2014 World Champion. There is a quote familiar to many a Pokemon player. Some agree with it, some do not, but almost everyone sees the dream behind it: "Strong Pokemon. Weak Pokemon. That is only the selfish perception of people. Truly skilled players should try to win with their favorites." It is a dream of becoming the very best like no one ever was with the friends you made on your journey, and it highlights one of the most important things in competitive Pokemon: the goal is not to make the leaderboards or to become the top percentage; the goal is to have fun.
+## Conclusion
 
+  Competitive Pokemon is an ever-changing game of over 1000 puzzle pieces coming together in 6-piece teams that players battle each other with in what has been described as "rock-paper-scissors but with a hundred extra steps". It is a deep competitive scene with a history of meta-defining Pokemon that eventually fall to the wayside. This cycle has often been attributed to power creep, and from a stats point of view, it has influenced the direction of Pokemon design to having ever higher peaks of stats while mostly keeping the overall Base Stat Total. Its effects have not seemed to envelop the competitive scene entirely, yet its echoes are still whispered in tier lists. For every Big Six: a team of six Pokemon that was ubiquitous in the 2016 competitive scene, there is one Se Jun Park, whose tiny electric squirrel Pachirisu went from an overlooked Pikachu knockoff to making him the 2014 World Champion. 
+
+  There is a quote familiar to many a Pokemon player. Some agree with it, some do not, but almost everyone sees the dream behind it: "Strong Pokemon. Weak Pokemon. That is only the selfish perception of people. Truly skilled players should try to win with their favorites." It is a dream of becoming the very best like no one ever was with the friends you made on your journey, and it highlights one of the most important things in competitive Pokemon: the goal is not to make the leaderboards or to become the top percentage; the goal is to have fun!
 
 
 
